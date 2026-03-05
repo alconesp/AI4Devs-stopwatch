@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Timer Suite</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --accent-color: #00d2ff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Menu Styles */
+        .menu-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 20px;
+            cursor: pointer;
+            width: 150px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Timer Displays */
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .num-pad {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        h1 { font-weight: 300; letter-spacing: 4px; margin-bottom: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen-menu" class="screen active">
+            <h1>CHOOSE MODE</h1>
+            <div class="menu-options">
+                <div class="card" onclick="navigateTo('stopwatch')">
+                    <h3>Stopwatch</h3>
+                </div>
+                <div class="card" onclick="navigateTo('countdown')">
+                    <h3>Countdown</h3>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-stopwatch" class="screen">
+            <div class="timer-display" id="sw-display">00:00:00</div>
+            <div class="btn-group">
+                <button id="sw-start-btn" onclick="toggleStopwatch()">Start</button>
+                <button onclick="resetStopwatch()">Clear</button>
+            </div>
+            <span class="back-link" onclick="navigateTo('menu')">← Back to Home</span>
+        </div>
+
+        <div id="screen-countdown" class="screen">
+            <div class="timer-display" id="cd-display">00:00:00</div>
+
+            <div class="num-pad" id="cd-numpad">
+                <button onclick="inputCd(1)">1</button>
+                <button onclick="inputCd(2)">2</button>
+                <button onclick="inputCd(3)">3</button>
+                <button onclick="inputCd(4)">4</button>
+                <button onclick="inputCd(5)">5</button>
+                <button onclick="inputCd(6)">6</button>
+                <button onclick="inputCd(7)">7</button>
+                <button onclick="inputCd(8)">8</button>
+                <button onclick="inputCd(9)">9</button>
+                <button onclick="inputCd(0)">0</button>
+            </div>
+
+            <div class="btn-group">
+                <button id="cd-start-btn" onclick="toggleCountdown()">Start</button>
+                <button onclick="resetCountdown()">Clear</button>
+            </div>
+            <span class="back-link" onclick="navigateTo('menu')">← Back to Home</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
